@@ -252,9 +252,6 @@ bindsym $mod+alt+n exec gammastep -O 1500 &
 
 bindsym $mod+shift+n exec pkill -xu "$USER" -SIGUSR1 gammastep & 
 
-bindsym $mod+alt+h exec cliphist list | rofi -dmenu | cliphist decode | wl-copy
-bindsym $mod+shift+alt+h exec cliphist wipe
-
 bindsym $mod+ctrl+h workspace prev
 bindsym $mod+ctrl+l workspace next
 
@@ -311,7 +308,6 @@ for_window [class="Vial"] floating enable
 
 # Startup
 exec 1password --silent &
-exec wl-paste --watch cliphist store &
 exec fcitx5 -d &
 
 seat seat0 xcursor_theme Yaru 24
