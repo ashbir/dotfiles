@@ -270,6 +270,8 @@ bindsym $mod+ctrl+shift+j move workspace to output down
 
 bindsym $mod+Shift+Print exec grimshot copy area
 
+bindsym $mod+Shift+Escape  exec loginctl lock-session
+
 # Windows rules
 for_window [shell="xwayland"] title_format "[X] %title"
 
