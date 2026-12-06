@@ -313,6 +313,9 @@ exec fcitx5 -d
 exec dunst
 # Thunar daemon owns org.freedesktop.FileManager1 in sway ("Show in folder"); Plasma keeps Dolphin
 exec thunar --daemon
+# GTK icon theme for sway only: the key is shared with Plasma, whose GTK sync sets its own
+# theme back. Qt apps get theirs from qt6ct.conf (icon_theme), which Plasma ignores.
+exec_always gsettings set org.gnome.desktop.interface icon-theme dracula-icons
 
 seat seat0 xcursor_theme Yaru 24
 seat seat0 hide_cursor 3000
