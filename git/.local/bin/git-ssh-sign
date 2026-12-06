@@ -1,0 +1,7 @@
+#!/usr/bin/bash
+# git gpg.ssh.program: sign via the forwarded agent when logged in remotely
+# (approve on the laptop), otherwise via local 1Password.
+if [ -S ~/.ssh/ssh_auth_sock_fwd ]; then
+  SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock_fwd exec ssh-keygen "$@"
+fi
+exec /opt/1Password/op-ssh-sign "$@"
