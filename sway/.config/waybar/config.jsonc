@@ -21,7 +21,7 @@
         "idle_inhibitor",
         "pulseaudio",
         "memory",
-        // "battery",  // crashes waybar 0.15 when MX Master hidpp_battery disappears
+        "battery",  // BAT0 only (see below); hidden on machines without one
         "clock",
         "power-profiles-daemon",
         "tray"
@@ -59,6 +59,9 @@
         "tooltip-format": "{used:0.1f}/{total:0.1f}GiB"
     },
     "battery": {
+        // Only the laptop battery: picking up the MX Master's hidpp_battery crashed
+        // waybar 0.15 when the mouse disconnected. No BAT0 (desktop): just a warning.
+        "bat": "BAT0",
         "states": {
             // "good": 95,
             "warning": 30,
