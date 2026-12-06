@@ -1,0 +1,3 @@
+# Editor/manual backups (stow folds whole config dirs into this repo)
+*.bak
+*.bak-*
