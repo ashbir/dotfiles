@@ -46,6 +46,9 @@ bindkey '^p' history-beginning-search-backward
 bindkey '^n' history-beginning-search-forward
 bindkey '^[w' kill-region
 
+# Treat / as a word boundary so ^W deletes one path segment
+WORDCHARS=${WORDCHARS//\/}
+
 # History
 HISTSIZE=10000
 HISTFILE=~/.zsh_history
@@ -84,10 +87,27 @@ export TIMG_PIXELATION=kitty
 
 # Shell integrations
 eval "$(fzf --zsh)"
-eval "$(zoxide init --cmd cd zsh)"
+[[ -n "$CLAUDECODE" ]] || eval "$(zoxide init --cmd cd zsh)"
 
 # Fix delete key
 bindkey '^[[3~' delete-char
 
 # Load local configuration if it exists
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Desktop switching (sway <-> Plasma): inside tmux, refresh desktop variables from the
+# tmux session at each prompt, so old shells don't keep the previous desktop's values. (2026-12-06)
+if [[ -n $TMUX ]]; then
+  _tmux_refresh_desktop_env() {
+    local line name
+    for line in "${(@f)$(tmux show-environment 2>/dev/null)}"; do
+      name=${${line#-}%%=*}
+      case $name in
+        DISPLAY|WAYLAND_DISPLAY|XAUTHORITY|SWAYSOCK|I3SOCK|DESKTOP_SESSION|XDG_CURRENT_DESKTOP|XDG_SESSION_DESKTOP|XDG_SESSION_TYPE|KDE_FULL_SESSION|KDE_SESSION_VERSION|XDG_MENU_PREFIX)
+          if [[ $line == -* ]]; then unset $name; else export "$line"; fi ;;
+      esac
+    done
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook precmd _tmux_refresh_desktop_env
+fi
