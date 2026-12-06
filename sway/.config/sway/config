@@ -15,8 +15,7 @@ set $up k
 set $right l
 # Your preferred terminal emulator
 # Recommends: foot
-# Slower wheel scroll than Plasma: sway's hi-res wheel events make ghostty scroll too fast
-set $term ghostty --mouse-scroll-multiplier=discrete:0.75
+set $term ghostty
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
