@@ -1,3 +1,3 @@
+# Per-machine settings (e.g. monitor) go in dunstrc.d/99-local.conf, which git ignores.
 [global]
 follow = none
-monitor = HDMI-A-2

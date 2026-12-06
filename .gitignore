@@ -1,3 +1,7 @@
 # Editor/manual backups (stow folds whole config dirs into this repo)
 *.bak
 *.bak-*
+
+# Per-machine overrides (stow folds these dirs into the repo)
+sway/.config/waybar/local.jsonc
+sway/.config/dunst/dunstrc.d/

@@ -1,6 +1,8 @@
 // -*- mode: jsonc -*-
 {
-    "output": ["HDMI-A-2"],
+    // Per-machine settings (e.g. "output") go in local.jsonc, which git ignores.
+    // Keys set in this file win over the included one, so don't set them here too.
+    "include": ["~/.config/waybar/local.jsonc"],
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 30, // Waybar height (to be removed for auto height)

@@ -74,10 +74,11 @@ input * {
 	xkb_layout us
 }
 
+# Which screen the pen maps to differs per machine: set map_to_output (and
+# map_from_region 0x0 1x0.9 to crop the 16:10 tablet to a 16:9 screen) in
+# config.d/99-local.conf. Without it the pen covers the whole layout.
 input 1386:891:Wacom_One_by_Wacom_M_Pen {
     tool_mode pen absolute
-    map_from_region 0x0 1x0.9
-    map_to_region 0 0 1920 1080
 }
 
 ### Key bindings
