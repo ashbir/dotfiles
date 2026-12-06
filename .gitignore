@@ -5,3 +5,4 @@
 # Per-machine overrides (stow folds these dirs into the repo)
 sway/.config/waybar/local.jsonc
 sway/.config/dunst/dunstrc.d/
+sway/.config/sway/environment.local

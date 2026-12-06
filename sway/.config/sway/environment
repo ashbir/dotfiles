@@ -1,4 +1,5 @@
 # sway environment variable
+# Sourced by /usr/bin/start-sway (Fedora sway-config-fedora) as sh, with allexport on.
 
 ## Pass extra arguments to the /usr/bin/sway executable
 
@@ -8,9 +9,14 @@
 ## Set environment variables
 WLR_RENDERER=vulkan
 QT_QPA_PLATFORMTHEME=qt6ct
-QT_WAYLAND_FORCE_DPI=physical
 QT_WAYLAND_DISABLE_WINDOWDECORATION=1
-ELECTRON_OZONE_PLATFORM_HINT=auto
 XMODIFIERS=@im=fcitx
 QT_IM_MODULE=fcitx
 QT_IM_MODULES="wayland;fcitx;ibus"
+EDITOR=/usr/bin/nvim
+
+## Per-machine settings (git-ignored), e.g. QT_WAYLAND_FORCE_DPI=physical
+## (Qt sizes text by physical DPI: ~1.15x on a 27" 1440p, ~1.6x on a 14" 1080p)
+if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/sway/environment.local" ]; then
+    . "${XDG_CONFIG_HOME:-$HOME/.config}/sway/environment.local"
+fi
