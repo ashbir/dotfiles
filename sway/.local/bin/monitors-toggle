@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Toggle power on all outputs.
+# Off: save swayidle's command line, stop it (no auto-lock, no suspend), power all outputs off.
+# On:  power all outputs on, relaunch the saved swayidle unchanged.
+state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/monitors-toggle.swayidle"
+
+if swaymsg -t get_outputs | jq -e 'any(.[]; .power)' >/dev/null; then
+    pid=$(pgrep -xu "$USER" swayidle | head -n1)
+    if [ -n "$pid" ]; then
+        cp "/proc/$pid/cmdline" "$state"
+        kill "$pid"
+    fi
+    swaymsg 'output * power off' >/dev/null
+else
+    swaymsg 'output * power on' >/dev/null
+    if [ -s "$state" ] && ! pgrep -xu "$USER" swayidle >/dev/null; then
+        mapfile -d '' args < "$state"
+        setsid -f "${args[@]}" >/dev/null 2>&1
+    fi
+    rm -f "$state"
+fi

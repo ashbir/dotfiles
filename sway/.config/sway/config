@@ -248,10 +248,10 @@ gaps inner 0
 
 # Custom binkkey
 
-bindsym $mod+n exec gammastep -O 2500 &
-bindsym $mod+alt+n exec gammastep -O 1500 &
+bindsym $mod+n exec gammastep -O 2500
+bindsym $mod+alt+n exec gammastep -O 1500
 
-bindsym $mod+shift+n exec pkill -xu "$USER" -SIGUSR1 gammastep & 
+bindsym $mod+shift+n exec pkill -xu "$USER" -SIGUSR1 gammastep
 
 bindsym $mod+ctrl+h workspace prev
 bindsym $mod+ctrl+l workspace next
@@ -309,16 +309,14 @@ for_window [app_id="blueman-manager"] floating enable
 for_window [class="Vial"] floating enable
 
 # Startup
-exec 1password --silent &
-exec fcitx5 -d &
+exec 1password --silent
+exec fcitx5 -d
 exec dunst
 # Thunar daemon owns org.freedesktop.FileManager1 in sway ("Show in folder"); Plasma keeps Dolphin
 exec thunar --daemon
 
 seat seat0 xcursor_theme Yaru 24
 seat seat0 hide_cursor 3000
-default_border pixel 2
-default_floating_border pixel 2
 
 # Settings
 set $volume_step 1
