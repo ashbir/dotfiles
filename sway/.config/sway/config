@@ -15,7 +15,8 @@ set $up k
 set $right l
 # Your preferred terminal emulator
 # Recommends: foot
-set $term ghostty
+# Slower wheel scroll than Plasma: sway's hi-res wheel events make ghostty scroll too fast
+set $term ghostty --mouse-scroll-multiplier=discrete:0.75
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
@@ -268,6 +269,7 @@ bindsym $mod+ctrl+shift+j move workspace to output down
 bindsym $mod+Shift+Print exec grimshot copy area
 
 bindsym $mod+Shift+Escape  exec loginctl lock-session
+bindsym $mod+F12           exec ~/.local/bin/monitors-toggle
 
 # Windows rules
 for_window [shell="xwayland"] title_format "[X] %title"
@@ -309,6 +311,9 @@ for_window [class="Vial"] floating enable
 # Startup
 exec 1password --silent &
 exec fcitx5 -d &
+exec dunst
+# Thunar daemon owns org.freedesktop.FileManager1 in sway ("Show in folder"); Plasma keeps Dolphin
+exec thunar --daemon
 
 seat seat0 xcursor_theme Yaru 24
 seat seat0 hide_cursor 3000
